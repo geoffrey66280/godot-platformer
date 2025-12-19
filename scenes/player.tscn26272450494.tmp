@@ -1,0 +1,237 @@
+[gd_scene load_steps=28 format=3 uid="uid://bwwjtqp3hcpmk"]
+
+[ext_resource type="Texture2D" uid="uid://cymyru53t14d2" path="res://assets/player/hedgehog_spritesheet.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://bvbfhv4r0ewbp" path="res://scripts/player.gd" id="1_g2els"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3vyb7"]
+radius = 5.0
+height = 10.0
+
+[sub_resource type="Animation" id="Animation_qhqgy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [7]
+}
+
+[sub_resource type="Animation" id="Animation_tuyoq"]
+resource_name = "idle_backward"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.4001),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 11]
+}
+
+[sub_resource type="Animation" id="Animation_qlg0r"]
+resource_name = "idle_forward"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [19, 18, 29]
+}
+
+[sub_resource type="Animation" id="Animation_smehm"]
+resource_name = "jump_backward"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 14, 13, 14]
+}
+
+[sub_resource type="Animation" id="Animation_fjrip"]
+resource_name = "jump_forward"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [7, 16, 15, 16]
+}
+
+[sub_resource type="Animation" id="Animation_dqkch"]
+resource_name = "walk_backward"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 2]
+}
+
+[sub_resource type="Animation" id="Animation_g2els"]
+resource_name = "walk_forward"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [7, 4]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qlg0r"]
+_data = {
+&"RESET": SubResource("Animation_qhqgy"),
+&"idle_backward": SubResource("Animation_tuyoq"),
+&"idle_forward": SubResource("Animation_qlg0r"),
+&"jump_backward": SubResource("Animation_smehm"),
+&"jump_forward": SubResource("Animation_fjrip"),
+&"walk_backward": SubResource("Animation_dqkch"),
+&"walk_forward": SubResource("Animation_g2els")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qlg0r"]
+animation = &"jump_forward"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tuyoq"]
+animation = &"jump_backward"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_fjrip"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_qlg0r")
+blend_point_0/pos = 1.0
+blend_point_1/node = SubResource("AnimationNodeAnimation_tuyoq")
+blend_point_1/pos = -1.0
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_fjrip"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3vyb7"]
+animation = &"idle_forward"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_g2els"]
+animation = &"idle_backward"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fjrip"]
+animation = &"idle_forward"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_3vyb7"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_3vyb7")
+blend_point_0/pos = 1.0
+blend_point_1/node = SubResource("AnimationNodeAnimation_g2els")
+blend_point_1/pos = -1.0
+blend_point_2/node = SubResource("AnimationNodeAnimation_fjrip")
+blend_point_2/pos = 0.0
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qhqgy"]
+animation = &"walk_forward"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dqkch"]
+animation = &"walk_backward"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_qlg0r"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_qhqgy")
+blend_point_0/pos = 1.0
+blend_point_1/node = SubResource("AnimationNodeAnimation_dqkch")
+blend_point_1/pos = -1.0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tuyoq"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fjrip"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_smehm"]
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_tuyoq"]
+states/Idle/node = SubResource("AnimationNodeBlendSpace1D_3vyb7")
+states/Idle/position = Vector2(340, 100)
+states/Move/node = SubResource("AnimationNodeBlendSpace1D_qlg0r")
+states/Move/position = Vector2(478, 100)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_tuyoq"), "Idle", "Move", SubResource("AnimationNodeStateMachineTransition_fjrip"), "Move", "Idle", SubResource("AnimationNodeStateMachineTransition_smehm")]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_tuyoq"]
+graph_offset = Vector2(-504.7958, 71.21631)
+nodes/output/position = Vector2(400, 280)
+nodes/MoveStateMachine/node = SubResource("AnimationNodeStateMachine_tuyoq")
+nodes/MoveStateMachine/position = Vector2(-220, 200)
+nodes/JumpOneShot/node = SubResource("AnimationNodeOneShot_fjrip")
+nodes/JumpOneShot/position = Vector2(120, 220)
+nodes/JumSpace1d/node = SubResource("AnimationNodeBlendSpace1D_fjrip")
+nodes/JumSpace1d/position = Vector2(-193, 436)
+node_connections = [&"output", 0, &"JumpOneShot", &"JumpOneShot", 0, &"MoveStateMachine", &"JumpOneShot", 1, &"JumSpace1d"]
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_g2els")
+
+[node name="PlayerSprite" type="Sprite2D" parent="."]
+position = Vector2(0, -3)
+texture = ExtResource("1_3vyb7")
+hframes = 11
+vframes = 3
+frame = 7
+
+[node name="PlayerCollision" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_3vyb7")
+
+[node name="PlayerCamera" type="Camera2D" parent="."]
+zoom = Vector2(4, 4)
+limit_bottom = 80
+
+[node name="animation" type="Node" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="animation"]
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_qlg0r")
+}
+autoplay = "idle_forward"
+
+[node name="AnimationTree" type="AnimationTree" parent="animation"]
+root_node = NodePath("../..")
+tree_root = SubResource("AnimationNodeBlendTree_tuyoq")
+anim_player = NodePath("../AnimationPlayer")
+parameters/MoveStateMachine/Idle/blend_position = 0.0
+parameters/MoveStateMachine/Move/blend_position = 0.0
+parameters/JumpOneShot/active = false
+parameters/JumpOneShot/internal_active = false
+parameters/JumpOneShot/request = 0
+parameters/JumSpace1d/blend_position = -0.044943666667586826

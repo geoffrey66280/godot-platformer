@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://3k0e828bxr07"]
+
+[ext_resource type="Texture2D" uid="uid://c345v5eq3d8uv" path="res://assets/terrain/platform.png" id="1_ms375"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ms375"]
+size = Vector2(12, 4)
+
+[node name="MovingPlatform" type="AnimatableBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_ms375")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_ms375")

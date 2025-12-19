@@ -1,0 +1,147 @@
+[gd_scene load_steps=16 format=4 uid="uid://ckx1min2g51hl"]
+
+[ext_resource type="PackedScene" uid="uid://bwwjtqp3hcpmk" path="res://scenes/player.tscn" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://cd1irmblud68d" path="res://scripts/kill_zone.gd" id="2_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://d14q2llepevou" path="res://assets/terrain/terrain.png" id="2_yqjtg"]
+[ext_resource type="Texture2D" uid="uid://vahy3ifiqme5" path="res://assets/terrain/tree.png" id="4_iywne"]
+[ext_resource type="PackedScene" uid="uid://b18swmb6mg476" path="res://scenes/acorn.tscn" id="4_lbhrr"]
+[ext_resource type="Texture2D" uid="uid://c345v5eq3d8uv" path="res://assets/terrain/platform.png" id="5_p57ef"]
+[ext_resource type="PackedScene" uid="uid://3k0e828bxr07" path="res://scenes/moving_platform.tscn" id="7_u5sy4"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_lbhrr"]
+distance = -58.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
+texture = ExtResource("2_yqjtg")
+0:0/0 = 0
+0:0/0/terrain_set = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0 = 0
+0:1/0/terrain_set = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+1:1/0/terrain_set = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p57ef"]
+texture = ExtResource("4_iywne")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u5sy4"]
+texture = ExtResource("5_p57ef")
+0:0/0 = 0
+0:0/0/physics_layer_1/polygon_0/points = PackedVector2Array(-6.7050962, -2.0631065, 6.4185543, -2.0631065, 6.361245, 2.235032, -6.5904794, 2.235032)
+0:0/0/physics_layer_1/polygon_0/one_way = true
+
+[sub_resource type="TileSet" id="TileSet_lbhrr"]
+physics_layer_0/collision_layer = 1
+physics_layer_1/collision_layer = 1
+terrain_set_0/mode = 0
+terrain_set_0/terrain_0/name = "Soil"
+terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
+sources/0 = SubResource("TileSetAtlasSource_lnu2h")
+sources/1 = SubResource("TileSetAtlasSource_p57ef")
+sources/3 = SubResource("TileSetAtlasSource_u5sy4")
+
+[sub_resource type="Animation" id="Animation_p57ef"]
+resource_name = "move"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MovingPlatform:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(424, -46), Vector2(521, -46)]
+}
+
+[sub_resource type="Animation" id="Animation_u5sy4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MovingPlatform:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(424, -46)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gee14"]
+_data = {
+&"RESET": SubResource("Animation_u5sy4"),
+&"move": SubResource("Animation_p57ef")
+}
+
+[node name="Game" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_uwrxv")]
+visibility_layer = 5
+z_index = 5
+
+[node name="Layers" type="Node2D" parent="."]
+
+[node name="KillZone" type="Area2D" parent="Layers"]
+collision_layer = 4
+script = ExtResource("2_lnu2h")
+
+[node name="KillZoneCollision" type="CollisionShape2D" parent="Layers/KillZone"]
+shape = SubResource("WorldBoundaryShape2D_lbhrr")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Layers"]
+tile_map_data = PackedByteArray("AAD9/wEAAAAAAAAAAAD+/wEAAAAAAAAAAAD//wEAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAJAP//AAAAAAAAAAAKAP//AAAAAAAAAAALAP//AAAAAAAAAAAMAP//AAAAAAAAAAANAP//AAAAAAAAAAAJAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAAPAP3/AAAAAAAAAAAQAP3/AAAAAAAAAAARAP3/AAAAAAAAAAASAP3/AAAAAAAAAAATAP3/AAAAAAAAAAAUAP3/AAAAAAAAAAAVAP3/AAAAAAAAAAAWAP3/AAAAAAAAAAAXAP3/AAAAAAAAAAAYAP3/AAAAAAAAAAAZAP3/AAAAAAAAAAAaAPr/AAAAAAAAAAAdAPX/AAAAAAAAAAAHAAAAAQAAAAIAAAAHAP//AQAAAAEAAAAHAP7/AQAAAAAAAAAKAP7/AQABAAIAAAAKAP3/AQAAAAEAAAAKAPz/AQABAAAAAAAVAPz/AQAAAAIAAAAWAPz/AQAAAAIAAAAVAPv/AQABAAEAAAAVAPr/AQABAAEAAAAVAPn/AQABAAAAAAAWAPv/AQABAAEAAAAWAPr/AQABAAAAAAADAP//AwAAAAAAAAAEAP//AwAAAAAAAAADAP7/AwAAAAAAAAADAP3/AwAAAAAAAAAEAP7/AwAAAAAAAAAEAP3/AwAAAAAAAAAEAPz/AwAAAAAAAAADAPz/AwAAAAAAAAAhAP3/AAAAAAAAAAAiAP3/AAAAAAAAAAAjAP3/AAAAAAAAAAAkAP3/AAAAAAAAAAAlAP3/AAAAAAAAAAAmAP3/AAAAAAAAAAAnAP3/AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_lbhrr")
+
+[node name="Objects" type="Node2D" parent="Layers"]
+
+[node name="Collectibles" type="Node2D" parent="Layers/Objects"]
+
+[node name="Acorns" type="Node2D" parent="Layers/Objects/Collectibles"]
+
+[node name="Acorn" parent="Layers/Objects/Collectibles/Acorns" instance=ExtResource("4_lbhrr")]
+position = Vector2(95, -5)
+
+[node name="Acorn2" parent="Layers/Objects/Collectibles/Acorns" instance=ExtResource("4_lbhrr")]
+position = Vector2(189, -33)
+
+[node name="Acorn3" parent="Layers/Objects/Collectibles/Acorns" instance=ExtResource("4_lbhrr")]
+position = Vector2(303, -68)
+
+[node name="Platforms" type="Node2D" parent="Layers"]
+
+[node name="MovingPlatform" parent="Layers/Platforms" instance=ExtResource("7_u5sy4")]
+light_mask = 5
+position = Vector2(424, -46)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Layers/Platforms/MovingPlatform"]
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_gee14")
+}
+autoplay = "move"
+
+[connection signal="body_shape_entered" from="Layers/KillZone" to="Player" method="_on_kill_zone_body_shape_entered"]
